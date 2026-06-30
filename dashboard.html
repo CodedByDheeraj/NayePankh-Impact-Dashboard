@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NayePankh Foundation — Impact Dashboard</title>
+<meta name="description" content="12-month analytics dashboard tracking NayePankh Foundation's meals served, sanitary kit distribution, fundraising and volunteer growth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div class="layout">
+
+  <!-- ===== Sidebar ===== -->
+  <header class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">NP</span>
+      <div>
+        <p class="brand-name">NayePankh</p>
+        <p class="brand-sub">Impact Dashboard</p>
+      </div>
+    </div>
+
+    <nav class="side-nav" aria-label="Dashboard sections">
+      <a href="#overview">Overview</a>
+      <a href="#delivery">Programme delivery</a>
+      <a href="#fundraising">Fundraising</a>
+      <a href="#cities">City reach</a>
+      <a href="#growth">Growth</a>
+      <a href="#insights">Insights</a>
+      <a href="#methodology">Methodology</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="status-dot" aria-hidden="true"></span>
+      <p>Data Analytics<br>Custom Dashboard</p>
+    </div>
+  </header>
+
+  <!-- ===== Main content ===== -->
+  <main id="main-content">
+
+    <section id="overview" class="intro">
+      <p class="kicker">12-month review · Jul 2025 – Jun 2026</p>
+      <h1>How NayePankh's programmes, fundraising and reach moved together this year</h1>
+      <p class="intro-text">
+        A working analytics view built on the foundation's public activity — food relief, menstrual hygiene kits,
+        clothing drives and tutoring — to show what becomes possible once this kind of data is tracked consistently
+        month to month.
+      </p>
+
+      <dl class="kpi-row" id="kpiRow" aria-label="Key metrics, last 12 months"></dl>
+    </section>
+
+    <section id="delivery" class="panel-row">
+      <article class="panel panel--wide">
+        <header class="panel-head">
+          <h2>Monthly programme delivery</h2>
+          <p>Meals, sanitary kits, clothes and tutoring sessions, month over month</p>
+        </header>
+        <div class="chart-wrap">
+          <canvas id="trendChart" role="img" aria-label="Line chart of monthly meals served, sanitary kits, clothes and children tutored"></canvas>
+        </div>
+      </article>
+
+      <article class="panel">
+        <header class="panel-head">
+          <h2>Programme mix</h2>
+          <p>Share of total touchpoints, 12 months</p>
+        </header>
+        <div class="chart-wrap chart-wrap--small">
+          <canvas id="mixChart" role="img" aria-label="Donut chart of programme mix"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section id="fundraising" class="panel-row">
+      <article class="panel panel--wide">
+        <header class="panel-head">
+          <h2>Donations vs. active volunteers</h2>
+          <p>Volunteer count tracks closely with donation totals — correlation ≈ <span id="corrInline">–</span></p>
+        </header>
+        <div class="chart-wrap">
+          <canvas id="donVolChart" role="img" aria-label="Combo chart of monthly donations and active volunteers"></canvas>
+        </div>
+      </article>
+
+      <article class="panel">
+        <header class="panel-head">
+          <h2>City reach</h2>
+          <p>Meals served by city, 12-month total</p>
+        </header>
+        <div class="chart-wrap chart-wrap--small">
+          <canvas id="cityChart" role="img" aria-label="Bar chart of meals served by city"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section id="growth" class="panel-row panel-row--single">
+      <article class="panel">
+        <header class="panel-head">
+          <h2>Social growth vs. intern onboarding</h2>
+          <p>Checking whether Instagram growth is converting into internship applications</p>
+        </header>
+        <div class="chart-wrap chart-wrap--wide">
+          <canvas id="socialChart" role="img" aria-label="Line chart comparing Instagram follower growth and new intern onboarding"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section id="insights" class="insights">
+      <header class="panel-head panel-head--light">
+        <h2>What the data suggests</h2>
+        <p>Read alongside the charts above</p>
+      </header>
+      <ol class="insights-list" id="insightsList"></ol>
+    </section>
+
+    <section id="methodology" class="methodology">
+      <p class="tag">Methodology note</p>
+      <p>
+        This dashboard runs on a realistic
+        <strong>synthetic dataset</strong> — 12 months across 5 operating cities (Kanpur, Lucknow, Delhi NCR,
+        Prayagraj, Varanasi) — built around facts confirmed from their website and social pages: a UP Govt-registered,
+        80G/12A NGO, student-led, serving food, hygiene kits, clothing and education. Seasonal dips are modelled
+        around college exams (Mar–Apr) and monsoon logistics (Aug), consistent with how a youth-volunteer NGO
+        typically runs. The dataset and analysis script (<code>generate_data.py</code>, <code>analyze.py</code>) ship
+        alongside this page, so the same pipeline can run on NayePankh's real donation/volunteer records the moment
+        they're available.
+      </p>
+    </section>
+
+    <footer class="page-footer">
+      <p>NayePankh Foundation</p>
+    </footer>
+
+  </main>
+</div>
+
+</body>
+</html>
